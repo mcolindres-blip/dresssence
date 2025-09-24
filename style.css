@@ -1,0 +1,321 @@
+/* ---------- Base / reset ---------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg: #f8f8f8;
+    --text: #222;
+    --muted: #666;
+    --primary: #222;
+    --accent: #007bff;
+    --card: #fff;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ---------- Header (fixed) ---------- */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 120;
+    pointer-events: none;
+    /* avoid blocking splash clicks; inner elements will re-enable pointer when needed */
+}
+
+.header-logo {
+    width: 200px;
+    /* LOGO LARGER */
+    height: auto;
+    object-fit: contain;
+    pointer-events: auto;
+    transition: transform .35s ease;
+    animation: headerPulse 3s infinite;
+}
+
+.header-logo:hover {
+    transform: scale(1.03);
+}
+
+/* theme switch on the right */
+.theme-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    pointer-events: auto;
+}
+
+#theme-label {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* switch styling */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 28px;
+}
+
+.switch input {
+    display: none;
+}
+
+.slider {
+    position: absolute;
+    inset: 0;
+    background: #ddd;
+    border-radius: 28px;
+    transition: .35s;
+}
+
+.slider:before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 4px;
+    width: 20px;
+    height: 20px;
+    background: #fff;
+    border-radius: 50%;
+    transition: .35s;
+}
+
+.switch input:checked+.slider {
+    background: var(--primary);
+}
+
+.switch input:checked+.slider:before {
+    transform: translateX(22px);
+}
+
+/* header pulse animation */
+@keyframes headerPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.04);
+    }
+}
+
+/* ---------- Splash / Intro ---------- */
+#splash {
+    width: 100%;
+    min-height: calc(100vh - 120px);
+    /* leave header space */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    padding-top: 80px;
+    text-align: center;
+}
+
+.splash-logo {
+    width: 280px;
+    max-width: 78%;
+    animation: fadeZoom 2s ease-in-out infinite alternate;
+}
+
+.splash-caption {
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 640px;
+    line-height: 1.3;
+}
+
+@keyframes fadeZoom {
+    from {
+        opacity: .75;
+        transform: scale(.96)
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.03)
+    }
+}
+
+/* ---------- Main ---------- */
+.hidden {
+    display: none;
+}
+
+main#main {
+    width: 100%;
+    min-height: calc(100vh - 120px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 80px 18px 40px;
+    /* space below header and some breathing room */
+}
+
+/* phrase above controls and images */
+.phrase {
+    font-weight: 600;
+    font-size: 20px;
+    color: var(--text);
+}
+
+/* ---------- Controls ---------- */
+.controls {
+    width: 100%;
+    max-width: 960px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+}
+
+.controls select {
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid #e4e4e4;
+    background: var(--card);
+    font-size: 15px;
+    color: var(--text);
+}
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* Elegant buttons */
+.btn {
+    padding: 10px 18px;
+    border-radius: 12px;
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    cursor: pointer;
+    font-size: 15px;
+    transition: transform .18s ease, box-shadow .18s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.btn.small {
+    padding: 8px 14px;
+    font-size: 14px;
+}
+
+.btn.primary {
+    background: var(--primary);
+}
+
+/* donate special */
+.btn.donate {
+    background: var(--accent);
+}
+
+/* ---------- Outfit images: horizontal ---------- */
+.outfit {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 6px;
+}
+
+.outfit img {
+    width: 170px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    transition: transform .25s ease;
+}
+
+.outfit img:hover {
+    transform: scale(1.05);
+}
+
+/* ---------- Feedback & donate positioning ---------- */
+.feedback {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.donate {
+    margin-top: 12px;
+}
+
+/* ---------- Dark mode variants ---------- */
+.dark-mode {
+    --bg: #0f0f12;
+    --text: #f4f4f6;
+    --muted: #bfbfbf;
+    --primary: #444;
+    --card: #141416;
+    --accent: #2b7be9;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.dark-mode .header-logo {
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .5));
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:720px) {
+    .header-logo {
+        width: 150px;
+    }
+
+    .splash-logo {
+        width: 220px;
+    }
+
+    .outfit img {
+        width: 120px;
+    }
+
+    .phrase {
+        font-size: 18px;
+    }
+
+    .controls select {
+        font-size: 14px;
+        padding: 8px 10px;
+    }
+
+    .btn {
+        font-size: 14px;
+        padding: 9px 14px;
+    }
+}
